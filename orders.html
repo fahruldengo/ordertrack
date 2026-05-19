@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrderTrack — Order Management</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar-placeholder"></div>
+  <main class="main">
+    <div id="topbar-placeholder"></div>
+
+    <div class="config-bar" id="configBar">
+      <i class="fas fa-triangle-exclamation"></i>
+      <strong>Connect to Google Sheets:</strong>
+      <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+      <button class="btn-connect" onclick="saveApiUrl()"><i class="fas fa-link"></i> Connect</button>
+      <button class="btn-skip" onclick="skipConfig()">Use Local Data</button>
+    </div>
+
+    <div class="content">
+
+      <!-- Metrics -->
+      <div class="metrics">
+        <div class="metric-card" style="animation-delay:.05s">
+          <div class="metric-top"><div class="metric-icon blue"><i class="fas fa-cart-shopping"></i></div><span class="metric-badge up">+12%</span></div>
+          <div class="metric-label">Total Orders</div>
+          <div class="metric-val" id="metricTotal">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.10s">
+          <div class="metric-top"><div class="metric-icon amber"><i class="fas fa-clock"></i></div><span class="metric-badge neutral" id="metricBadgePending">—</span></div>
+          <div class="metric-label">Pending Orders</div>
+          <div class="metric-val" id="metricPending">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.15s">
+          <div class="metric-top"><div class="metric-icon green"><i class="fas fa-circle-check"></i></div><span class="metric-badge up" id="metricBadgeDelivered">—</span></div>
+          <div class="metric-label">Delivered</div>
+          <div class="metric-val" id="metricDelivered">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.20s">
+          <div class="metric-top"><div class="metric-icon red"><i class="fas fa-circle-xmark"></i></div><span class="metric-badge neutral" id="metricBadgeCancelled">—</span></div>
+          <div class="metric-label">Cancelled</div>
+          <div class="metric-val" id="metricCancelled">—</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-section" style="animation-delay:.22s">
+        <div class="table-toolbar">
+          <div class="search-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search by ID, name, or email…" oninput="onSearch()">
+            <button class="clear-btn" id="searchClear" onclick="clearSearch()" style="display:none"><i class="fas fa-xmark"></i></button>
+          </div>
+          <select class="filter-sel" id="filterStatus" onchange="applyFilters()">
+            <option value="">All Statuses</option>
+            <option>Pending</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option>
+          </select>
+          <select class="filter-sel" id="filterDate" onchange="applyFilters()"><option value="">All Dates</option></select>
+          <button class="btn" onclick="clearFilters()"><i class="fas fa-filter-circle-xmark"></i> Clear</button>
+          <button class="btn" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export</button>
+          <button class="btn btn-primary" onclick="openNewOrder()"><i class="fas fa-plus"></i> New Order</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" onclick="sortBy('id')">Order ID</th>
+                <th>Customer</th>
+                <th class="sortable" onclick="sortBy('date')">Date</th>
+                <th class="sortable" onclick="sortBy('total')">Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr class="loading-row"><td colspan="6"><i class="fas fa-spinner spin"></i>&nbsp; Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="pageInfo" style="color:var(--text-3)">—</span>
+          <div class="page-btns" id="pageBtns"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Order Modal -->
+<div class="modal-backdrop" id="orderModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="orderModalTitle">New Order</h2>
+      <button class="modal-close" onclick="closeModal('orderModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group span2">
+          <label class="form-label">Order ID</label>
+          <input class="form-control" id="fOrderId" readonly>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Customer Name <span class="req">*</span></label>
+          <input class="form-control" id="fName" placeholder="e.g. Sarah Johnson">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Customer Email <span class="req">*</span></label>
+          <input class="form-control" type="email" id="fEmail" placeholder="e.g. sarah@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Order Date <span class="req">*</span></label>
+          <input class="form-control" type="date" id="fDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Total (USD) <span class="req">*</span></label>
+          <input class="form-control" type="number" id="fTotal" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div class="form-group span2">
+          <label class="form-label">Status <span class="req">*</span></label>
+          <select class="form-control" id="fStatus">
+            <option value="Pending">Pending</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('orderModal')">Cancel</button>
+      <button class="btn btn-primary" id="orderSaveBtn" onclick="saveOrder()"><i class="fas fa-floppy-disk"></i> Save Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal-backdrop" id="viewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Order Detail</h2>
+      <button class="modal-close" onclick="closeModal('viewModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="viewModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('viewModal')">Close</button>
+      <button class="btn btn-primary" id="viewEditBtn"><i class="fas fa-pen"></i> Edit Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal confirm-modal">
+    <div class="confirm-body">
+      <div class="confirm-icon"><i class="fas fa-trash-can"></i></div>
+      <h3>Delete Order?</h3>
+      <p id="confirmText">This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer" style="justify-content:center">
+      <button class="btn" onclick="closeModal('confirmModal')">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn"><i class="fas fa-trash-can"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

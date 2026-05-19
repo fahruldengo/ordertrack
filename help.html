@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrderTrack — Help Center</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar-placeholder"></div>
+  <main class="main">
+    <div id="topbar-placeholder"></div>
+    <div class="content">
+
+      <!-- Hero -->
+      <div style="background:linear-gradient(135deg,#1e3a5f,#2563eb);border-radius:var(--radius-lg);padding:32px;color:#fff;animation:fadeUp .4s ease">
+        <div style="font-size:28px;font-weight:600;letter-spacing:-.5px;margin-bottom:8px">How can we help?</div>
+        <p style="color:rgba(255,255,255,.7);font-size:14px;margin-bottom:20px">Find answers, guides, and documentation for OrderTrack.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a onclick="scrollTo('gs')"  style="padding:8px 16px;background:rgba(255,255,255,.15);color:#fff;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;transition:.15s" onmouseover="this.style.background='rgba(255,255,255,.25)'" onmouseout="this.style.background='rgba(255,255,255,.15)'"><i class="fas fa-rocket"></i> Getting Started</a>
+          <a onclick="scrollTo('api')" style="padding:8px 16px;background:rgba(255,255,255,.15);color:#fff;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;transition:.15s" onmouseover="this.style.background='rgba(255,255,255,.25)'" onmouseout="this.style.background='rgba(255,255,255,.15)'"><i class="fas fa-link"></i> API Setup</a>
+          <a onclick="scrollTo('faq')" style="padding:8px 16px;background:rgba(255,255,255,.15);color:#fff;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;transition:.15s" onmouseover="this.style.background='rgba(255,255,255,.25)'" onmouseout="this.style.background='rgba(255,255,255,.15)'"><i class="fas fa-circle-question"></i> FAQ</a>
+          <a onclick="scrollTo('kb')"  style="padding:8px 16px;background:rgba(255,255,255,.15);color:#fff;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;transition:.15s" onmouseover="this.style.background='rgba(255,255,255,.25)'" onmouseout="this.style.background='rgba(255,255,255,.15)'"><i class="fas fa-keyboard"></i> Shortcuts</a>
+        </div>
+      </div>
+
+      <!-- Getting Started -->
+      <div class="card" id="gs" style="animation-delay:.10s">
+        <div class="card-header"><h3><i class="fas fa-rocket" style="color:var(--accent);margin-right:8px"></i>Getting Started</h3></div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+            <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;gap:8px">
+              <div style="width:36px;height:36px;border-radius:var(--radius);background:var(--info-bg);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--info-tx)"><i class="fas fa-1"></i></div>
+              <div style="font-weight:600;font-size:14px">Deploy the Backend</div>
+              <div style="font-size:12.5px;color:var(--text-2);line-height:1.6">Open <code style="background:var(--surface);padding:1px 5px;border-radius:4px;font-family:var(--mono)">backend/OrderTrack_WebApp.gs</code> in Google Apps Script and deploy it as a Web App.</div>
+            </div>
+            <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;gap:8px">
+              <div style="width:36px;height:36px;border-radius:var(--radius);background:var(--success-bg);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--success-tx)"><i class="fas fa-2"></i></div>
+              <div style="font-weight:600;font-size:14px">Connect the App</div>
+              <div style="font-size:12.5px;color:var(--text-2);line-height:1.6">Copy the Web App URL and paste it into the yellow config bar at the top of any page, then click "Connect".</div>
+            </div>
+            <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;gap:8px">
+              <div style="width:36px;height:36px;border-radius:var(--radius);background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--purple-tx)"><i class="fas fa-3"></i></div>
+              <div style="font-weight:600;font-size:14px">Host on GitHub Pages</div>
+              <div style="font-size:12.5px;color:var(--text-2);line-height:1.6">Push this repository to GitHub, then enable GitHub Pages under Settings → Pages → main branch → root folder.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Setup Guide -->
+      <div class="card" id="api" style="animation-delay:.15s">
+        <div class="card-header"><h3><i class="fas fa-link" style="color:var(--accent);margin-right:8px"></i>Google Sheets API Setup</h3></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:var(--surface);border-radius:var(--radius);padding:16px;font-size:13.5px;line-height:1.8">
+            <ol style="padding-left:20px;display:flex;flex-direction:column;gap:10px">
+              <li>Open <strong>Google Sheets</strong> → create a new spreadsheet</li>
+              <li>Go to <strong>Extensions → Apps Script</strong></li>
+              <li>Delete the default code and paste the contents of <code style="background:#fff;padding:1px 6px;border-radius:4px;font-family:var(--mono);font-size:12px">backend/OrderTrack_WebApp.gs</code></li>
+              <li>Click <strong>Save</strong> then run <code style="background:#fff;padding:1px 6px;border-radius:4px;font-family:var(--mono);font-size:12px">onOpen()</code> once to authorize</li>
+              <li>Click <strong>Deploy → New Deployment</strong></li>
+              <li>Select type: <strong>Web App</strong></li>
+              <li>Set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong></li>
+              <li>Click <strong>Deploy</strong> and copy the Web App URL</li>
+              <li>Paste the URL into OrderTrack's config bar and click <strong>Connect</strong></li>
+              <li>In Google Sheets menu, click <strong>📦 OrderTrack → Isi Data Sample</strong> to seed demo data</li>
+            </ol>
+          </div>
+          <div style="background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--radius);padding:12px 16px;font-size:13px;color:var(--warn-tx)">
+            <i class="fas fa-triangle-exclamation" style="margin-right:8px"></i>
+            <strong>Note:</strong> Setting access to "Anyone" is required for the HTML app to read/write data without OAuth. The GAS Web App does not expose your Google account credentials.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="card" id="faq" style="animation-delay:.18s">
+        <div class="card-header"><h3><i class="fas fa-circle-question" style="color:var(--accent);margin-right:8px"></i>Frequently Asked Questions</h3></div>
+        <div class="card-body">
+          <div id="faqList"></div>
+        </div>
+      </div>
+
+      <!-- Keyboard Shortcuts -->
+      <div class="card" id="kb" style="animation-delay:.22s">
+        <div class="card-header"><h3><i class="fas fa-keyboard" style="color:var(--accent);margin-right:8px"></i>Keyboard Shortcuts</h3></div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:var(--radius-sm)">
+              <span style="font-size:13px">Close modal / dialog</span>
+              <kbd style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-family:var(--mono);font-size:12px">Esc</kbd>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:var(--radius-sm)">
+              <span style="font-size:13px">Go to Dashboard</span>
+              <kbd style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-family:var(--mono);font-size:12px">Alt + D</kbd>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:var(--radius-sm)">
+              <span style="font-size:13px">Go to Orders</span>
+              <kbd style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-family:var(--mono);font-size:12px">Alt + O</kbd>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:var(--radius-sm)">
+              <span style="font-size:13px">Go to Inventory</span>
+              <kbd style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-family:var(--mono);font-size:12px">Alt + I</kbd>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:var(--radius-sm)">
+              <span style="font-size:13px">Go to Customers</span>
+              <kbd style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-family:var(--mono);font-size:12px">Alt + C</kbd>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:var(--radius-sm)">
+              <span style="font-size:13px">Go to Analytics</span>
+              <kbd style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-family:var(--mono);font-size:12px">Alt + A</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/shared.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initApp({ pageId: 'help', title: 'Help Center', subtitle: 'Documentation and support resources' });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    if (e.altKey) {
+      if (e.key === 'd' || e.key === 'D') location.href = 'index.html';
+      if (e.key === 'o' || e.key === 'O') location.href = 'orders.html';
+      if (e.key === 'i' || e.key === 'I') location.href = 'inventory.html';
+      if (e.key === 'c' || e.key === 'C') location.href = 'customers.html';
+      if (e.key === 'a' || e.key === 'A') location.href = 'analytics.html';
+    }
+  });
+
+  // FAQ
+  const faqs = [
+    { q: 'How do I connect to Google Sheets?', a: 'Deploy the backend GAS file as a Web App (Execute as: Me, Access: Anyone). Copy the URL and paste it into the yellow config bar at the top of any page.' },
+    { q: 'Can I use OrderTrack without Google Sheets?', a: 'Yes. If you skip the API connection, all pages work with built-in sample data. However, data changes will not persist across page reloads without a backend.' },
+    { q: 'How do I host this on GitHub Pages?', a: 'Push this entire folder to a GitHub repository. Then go to Settings → Pages → Source: "main" branch, folder: "/ (root)". Your app will be live at https://yourusername.github.io/repo-name.' },
+    { q: 'Is the data secure?', a: 'Data is stored in your own Google Sheet in your Google account. The GAS Web App acts as a personal API. No data passes through third-party servers.' },
+    { q: 'How do I add more products or customers?', a: 'Use the "+ Add" buttons in the Inventory and Customers pages. If connected to Sheets, new records are written to your spreadsheet in real time.' },
+    { q: 'Can multiple users use the app simultaneously?', a: 'Yes, as long as they all use the same GAS Web App URL pointing to the same spreadsheet. Use the sync button (top-right) to refresh data.' },
+    { q: 'How do I export data?', a: 'Each page (Orders, Inventory, Customers) has an "Export" button that downloads the currently filtered data as a CSV file.' },
+    { q: 'What browsers are supported?', a: 'OrderTrack supports all modern browsers: Chrome, Firefox, Safari, and Edge. Internet Explorer is not supported.' },
+  ];
+
+  const list = document.getElementById('faqList');
+  list.innerHTML = faqs.map((f,i) => `
+    <div class="accordion-item" id="faq${i}">
+      <div class="accordion-header" onclick="toggleFaq(${i})">
+        <span>${f.q}</span>
+        <i class="fas fa-chevron-down toggle"></i>
+      </div>
+      <div class="accordion-body">${f.a}</div>
+    </div>`).join('');
+});
+
+function toggleFaq(i) {
+  const item = document.getElementById('faq' + i);
+  item.classList.toggle('open');
+}
+
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>

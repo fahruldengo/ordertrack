@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrderTrack — Customers</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar-placeholder"></div>
+  <main class="main">
+    <div id="topbar-placeholder"></div>
+    <div class="content">
+
+      <!-- Metrics -->
+      <div class="metrics">
+        <div class="metric-card" style="animation-delay:.05s">
+          <div class="metric-top"><div class="metric-icon blue"><i class="fas fa-users"></i></div><span class="metric-badge neutral">Total</span></div>
+          <div class="metric-label">All Customers</div>
+          <div class="metric-val" id="mCustTotal">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.10s">
+          <div class="metric-top"><div class="metric-icon green"><i class="fas fa-user-check"></i></div><span class="metric-badge up">Active</span></div>
+          <div class="metric-label">Active Customers</div>
+          <div class="metric-val" id="mCustActive">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.15s">
+          <div class="metric-top"><div class="metric-icon purple"><i class="fas fa-dollar-sign"></i></div><span class="metric-badge up">Lifetime</span></div>
+          <div class="metric-label">Total Revenue</div>
+          <div class="metric-val" id="mCustRevenue">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.20s">
+          <div class="metric-top"><div class="metric-icon amber"><i class="fas fa-star"></i></div><span class="metric-badge neutral">Avg</span></div>
+          <div class="metric-label">Avg Orders / Customer</div>
+          <div class="metric-val" id="mCustAvgOrders">—</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-section" style="animation-delay:.22s">
+        <div class="table-toolbar">
+          <div class="search-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="custSearch" placeholder="Search by name, email, city…" oninput="applyCustFilters()">
+          </div>
+          <select class="filter-sel" id="filterCustStatus" onchange="applyCustFilters()">
+            <option value="">All Status</option>
+            <option>Active</option><option>Inactive</option>
+          </select>
+          <select class="filter-sel" id="filterCustCity" onchange="applyCustFilters()">
+            <option value="">All Cities</option>
+          </select>
+          <button class="btn" onclick="clearCustFilters()"><i class="fas fa-filter-circle-xmark"></i> Clear</button>
+          <button class="btn" onclick="exportCustCSV()"><i class="fas fa-file-csv"></i> Export</button>
+          <button class="btn btn-primary" onclick="openNewCustomer()"><i class="fas fa-plus"></i> Add Customer</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th class="sortable" onclick="sortCust('city')">City</th>
+                <th class="sortable" onclick="sortCust('totalOrders')">Orders</th>
+                <th class="sortable" onclick="sortCust('totalSpent')">Total Spent</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="custTableBody">
+              <tr class="loading-row"><td colspan="7"><i class="fas fa-spinner spin"></i>&nbsp; Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span id="custPageInfo" style="color:var(--text-3)">—</span>
+          <div class="page-btns" id="custPageBtns"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- View Customer Modal -->
+<div class="modal-backdrop" id="viewCustModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2>Customer Detail</h2>
+      <button class="modal-close" onclick="closeModal('viewCustModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="viewCustBody"></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('viewCustModal')">Close</button>
+      <button class="btn btn-primary" id="viewCustEditBtn"><i class="fas fa-pen"></i> Edit Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Customer Modal -->
+<div class="modal-backdrop" id="custModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="custModalTitle">Add New Customer</h2>
+      <button class="modal-close" onclick="closeModal('custModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="req">*</span></label>
+          <input class="form-control" id="fCustName" placeholder="e.g. Sarah Johnson">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email <span class="req">*</span></label>
+          <input class="form-control" type="email" id="fCustEmail" placeholder="e.g. sarah@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-control" id="fCustPhone" placeholder="e.g. +1 555-0101">
+        </div>
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <input class="form-control" id="fCustCity" placeholder="e.g. New York">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Join Date</label>
+          <input class="form-control" type="date" id="fCustJoinDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-control" id="fCustStatus">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('custModal')">Cancel</button>
+      <button class="btn btn-primary" id="custSaveBtn" onclick="saveCustomer()"><i class="fas fa-floppy-disk"></i> Add Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal confirm-modal">
+    <div class="confirm-body">
+      <div class="confirm-icon"><i class="fas fa-trash-can"></i></div>
+      <h3>Delete Customer?</h3>
+      <p id="confirmText">This action cannot be undone.</p>
+    </div>
+    <div class="modal-footer" style="justify-content:center">
+      <button class="btn" onclick="closeModal('confirmModal')">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn"><i class="fas fa-trash-can"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script src="js/customers.js"></script>
+</body>
+</html>

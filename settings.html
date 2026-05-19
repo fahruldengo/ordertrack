@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrderTrack — Settings</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar-placeholder"></div>
+  <main class="main">
+    <div id="topbar-placeholder"></div>
+    <div class="content">
+
+      <div style="max-width:680px;display:flex;flex-direction:column;gap:20px">
+
+        <!-- API Config -->
+        <div class="card" style="animation-delay:.05s">
+          <div class="card-header">
+            <div>
+              <h3><i class="fas fa-link" style="color:var(--accent);margin-right:8px"></i>API Configuration</h3>
+              <p style="font-size:12px;color:var(--text-3);margin-top:2px">Connect to Google Sheets via Apps Script Web App</p>
+            </div>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+            <div class="form-group">
+              <label class="form-label">Google Apps Script Web App URL</label>
+              <div style="display:flex;gap:8px">
+                <input class="form-control" type="text" id="settingsApiUrl" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;font-family:var(--mono);font-size:12px">
+                <button class="btn btn-primary" onclick="saveSettingsApi()"><i class="fas fa-floppy-disk"></i> Save</button>
+              </div>
+              <div class="form-hint">Deploy your GAS file as a Web App (Execute as: Me, Access: Anyone) and paste the URL here.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <button class="btn" onclick="testConnection()"><i class="fas fa-plug"></i> Test Connection</button>
+              <button class="btn btn-danger" onclick="clearApiUrl()"><i class="fas fa-unlink"></i> Disconnect</button>
+              <span id="connStatus" style="font-size:12px;color:var(--text-3)"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="card" style="animation-delay:.10s">
+          <div class="card-header">
+            <h3><i class="fas fa-sliders" style="color:var(--accent);margin-right:8px"></i>Preferences</h3>
+          </div>
+          <div class="settings-section">
+            <div class="settings-row">
+              <div class="settings-info">
+                <h4>Rows per Page</h4>
+                <p>Number of items shown per table page</p>
+              </div>
+              <select class="filter-sel" id="settingsPageSize" onchange="savePref('pageSize', this.value)">
+                <option value="10">10 rows</option>
+                <option value="25">25 rows</option>
+                <option value="50">50 rows</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-info">
+                <h4>Date Format</h4>
+                <p>How dates are displayed across the app</p>
+              </div>
+              <select class="filter-sel" id="settingsDateFormat" onchange="savePref('dateFormat', this.value)">
+                <option value="en-US">Jan 15, 2024</option>
+                <option value="en-GB">15 Jan 2024</option>
+                <option value="iso">2024-01-15</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-info">
+                <h4>Currency Symbol</h4>
+                <p>Prefix shown before monetary values</p>
+              </div>
+              <select class="filter-sel" id="settingsCurrency" onchange="savePref('currency', this.value)">
+                <option value="$">USD ($)</option>
+                <option value="€">EUR (€)</option>
+                <option value="£">GBP (£)</option>
+                <option value="Rp">IDR (Rp)</option>
+              </select>
+            </div>
+            <div class="settings-row">
+              <div class="settings-info">
+                <h4>Auto-sync on Load</h4>
+                <p>Automatically fetch data from Sheets when opening a page</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="settingsAutoSync" onchange="savePref('autoSync', this.checked)">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-info">
+                <h4>Show Sidebar Labels</h4>
+                <p>Toggle between icon-only and labeled sidebar</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="settingsSidebarLabels" onchange="savePref('sidebarLabels', this.checked)" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="card" style="animation-delay:.15s">
+          <div class="card-header">
+            <h3><i class="fas fa-database" style="color:var(--accent);margin-right:8px"></i>Data Management</h3>
+          </div>
+          <div class="settings-section">
+            <div class="settings-row">
+              <div class="settings-info">
+                <h4>Export All Data</h4>
+                <p>Download all orders data as a CSV file</p>
+              </div>
+              <button class="btn" onclick="exportAllData()"><i class="fas fa-download"></i> Export CSV</button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-info">
+                <h4>Clear Local Settings</h4>
+                <p>Reset all preferences saved in the browser to defaults</p>
+              </div>
+              <button class="btn btn-danger" onclick="clearLocalStorage()"><i class="fas fa-trash-can"></i> Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="card" style="animation-delay:.20s">
+          <div class="card-header"><h3><i class="fas fa-info-circle" style="color:var(--accent);margin-right:8px"></i>About OrderTrack</h3></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-2)">Version</span><strong>2.0.0</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-2)">Backend</span><strong>Google Apps Script</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-2)">Database</span><strong>Google Sheets</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-2)">Hosting</span><strong>GitHub Pages (static)</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-2)">License</span><strong>MIT</strong></div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:4px 0">
+            <p style="color:var(--text-3);font-size:12px">OrderTrack is a lightweight order management system built with vanilla HTML, CSS, and JavaScript. It integrates with Google Sheets via Google Apps Script as a serverless backend.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/shared.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initApp({ pageId: 'settings', title: 'Settings', subtitle: 'Configure your OrderTrack preferences' });
+  loadSettings();
+});
+
+function loadSettings() {
+  document.getElementById('settingsApiUrl').value = API_URL;
+
+  const prefs = JSON.parse(localStorage.getItem('ot_prefs') || '{}');
+  if (prefs.pageSize)       document.getElementById('settingsPageSize').value      = prefs.pageSize;
+  if (prefs.dateFormat)     document.getElementById('settingsDateFormat').value     = prefs.dateFormat;
+  if (prefs.currency)       document.getElementById('settingsCurrency').value       = prefs.currency;
+  if (prefs.autoSync  !== undefined) document.getElementById('settingsAutoSync').checked       = prefs.autoSync;
+  if (prefs.sidebarLabels !== undefined) document.getElementById('settingsSidebarLabels').checked = prefs.sidebarLabels;
+}
+
+function savePref(key, value) {
+  const prefs = JSON.parse(localStorage.getItem('ot_prefs') || '{}');
+  prefs[key] = value;
+  localStorage.setItem('ot_prefs', JSON.stringify(prefs));
+  showToast('Preference saved.', 'success');
+}
+
+function saveSettingsApi() {
+  const url = document.getElementById('settingsApiUrl').value.trim();
+  if (!url) { clearApiUrl(); return; }
+  if (!url.startsWith('https://script.google.com')) { showToast('Invalid URL format.', 'error'); return; }
+  localStorage.setItem('ot_api_url', url);
+  API_URL = url;
+  showToast('API URL saved. You are now connected to Google Sheets.', 'success');
+  setSyncState('ok');
+  document.getElementById('connStatus').textContent = '✓ Connected';
+  document.getElementById('connStatus').style.color = 'var(--success-tx)';
+}
+
+async function testConnection() {
+  const url = document.getElementById('settingsApiUrl').value.trim();
+  if (!url) { showToast('Enter an API URL first.', 'warning'); return; }
+  const btn = event.target;
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner spin"></i> Testing…';
+  try {
+    const res  = await fetch(`${url}?action=getMetrics`);
+    const data = await res.json();
+    if (data.metrics) {
+      document.getElementById('connStatus').textContent = `✓ Connected — ${data.metrics.total} orders found`;
+      document.getElementById('connStatus').style.color = 'var(--success-tx)';
+      showToast('Connection successful!', 'success');
+    } else throw new Error(data.error || 'Unexpected response');
+  } catch (e) {
+    document.getElementById('connStatus').textContent = '✗ Failed: ' + e.message;
+    document.getElementById('connStatus').style.color = 'var(--danger-tx)';
+    showToast('Connection failed: ' + e.message, 'error');
+  } finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-plug"></i> Test Connection'; }
+}
+
+function clearApiUrl() {
+  localStorage.removeItem('ot_api_url');
+  API_URL = '';
+  document.getElementById('settingsApiUrl').value = '';
+  document.getElementById('connStatus').textContent = 'Disconnected — using local data';
+  document.getElementById('connStatus').style.color = 'var(--text-3)';
+  setSyncState('local');
+  showToast('Disconnected. App will use local data.', 'info');
+}
+
+function exportAllData() {
+  const rows = [
+    ['Order ID','Customer Name','Customer Email','Date','Total','Status'],
+    ...SAMPLE_ORDERS.map(o => [o.id, o.name, o.email, o.date, o.total, o.status])
+  ];
+  const csv = rows.map(r => r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a   = document.createElement('a');
+  a.href     = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = `OrderTrack_AllData_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showToast('Data exported as CSV.', 'success');
+}
+
+function clearLocalStorage() {
+  if (!confirm('This will reset all browser-saved preferences. Continue?')) return;
+  localStorage.removeItem('ot_prefs');
+  loadSettings();
+  showToast('Local settings cleared and reset to defaults.', 'info');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrderTrack — Analytics</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<div class="app">
+  <div id="sidebar-placeholder"></div>
+  <main class="main">
+    <div id="topbar-placeholder"></div>
+    <div class="content">
+
+      <!-- Metrics -->
+      <div class="metrics">
+        <div class="metric-card" style="animation-delay:.05s">
+          <div class="metric-top"><div class="metric-icon green"><i class="fas fa-dollar-sign"></i></div><span class="metric-badge up">+8.2%</span></div>
+          <div class="metric-label">Total Revenue</div>
+          <div class="metric-val" id="aRevenue">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.10s">
+          <div class="metric-top"><div class="metric-icon blue"><i class="fas fa-percent"></i></div><span class="metric-badge up">Rate</span></div>
+          <div class="metric-label">Completion Rate</div>
+          <div class="metric-val" id="aCRate">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.15s">
+          <div class="metric-top"><div class="metric-icon amber"><i class="fas fa-receipt"></i></div><span class="metric-badge neutral">Per Order</span></div>
+          <div class="metric-label">Average Order Value</div>
+          <div class="metric-val" id="aAvgOrder">—</div>
+        </div>
+        <div class="metric-card" style="animation-delay:.20s">
+          <div class="metric-top"><div class="metric-icon purple"><i class="fas fa-crown"></i></div><span class="metric-badge up">Top</span></div>
+          <div class="metric-label">Top Customer Spend</div>
+          <div class="metric-val" id="aTopSpend">—</div>
+        </div>
+      </div>
+
+      <!-- Revenue Chart -->
+      <div class="card" style="animation-delay:.22s">
+        <div class="card-header">
+          <div>
+            <h3>Monthly Revenue &amp; Orders</h3>
+            <p style="font-size:12px;color:var(--text-3);margin-top:2px">Revenue (bars) and order count (line) per month</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="height:260px"><canvas id="revenueChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Bottom Grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;animation:fadeUp .4s .28s ease both">
+
+        <!-- Status Doughnut -->
+        <div class="card">
+          <div class="card-header"><h3>Orders by Status</h3></div>
+          <div class="card-body">
+            <div style="height:180px"><canvas id="statusChart"></canvas></div>
+            <div id="statusLegend" style="margin-top:10px"></div>
+          </div>
+        </div>
+
+        <!-- Top Customers -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Top Customers</h3>
+            <a href="customers.html" class="btn btn-sm"><i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card-body" id="topCustomers"></div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Top Products</h3>
+            <a href="inventory.html" class="btn btn-sm"><i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="card-body" id="topProducts"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/analytics.js"></script>
+</body>
+</html>
