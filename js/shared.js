@@ -4,7 +4,7 @@
    ================================================================ */
 
 /* ── Global State ─────────────────────────────────────────────── */
-let API_URL = localStorage.getItem('ot_api_url') || '';
+let API_URL = localStorage.getItem('ot_api_url') || 'https://script.google.com/macros/s/AKfycbw9SrThvtEHoodcAj7ahavcPjYVApanM48jIbWjYZlVjpzjkomp3JuvvOYCKAVhWYQkdw/exec';
 
 /* ── Sidebar / App Init ───────────────────────────────────────── */
 const NAV_MAIN = [
@@ -42,7 +42,7 @@ function injectSidebar(activeId) {
       <div class="sb-header">
         <div class="sb-logo">
           <div class="sb-logo-icon"><i class="fas fa-boxes-stacked" aria-hidden="true"></i></div>
-          <div class="sb-logo-text">OrderTrack<span>Management System</span></div>
+          <div class="sb-logo-text">Order Track<span>Management System</span></div>
         </div>
       </div>
       <nav class="sb-nav" aria-label="Main navigation">
@@ -52,7 +52,7 @@ function injectSidebar(activeId) {
         ${navHTML(NAV_SUPPORT)}
       </nav>
       <div class="sb-footer">
-        <div class="nav-item" style="cursor:default" aria-label="Current user: Order Manager, Administrator">
+        <div class="nav-item" style="cursor:default" aria-label="Current user: Fahrul Dengo, Administrator">
           <div class="avatar-sm">OM</div>
           <div style="flex:1;min-width:0">
             <span style="color:rgba(255,255,255,.8);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Order Manager</span>
@@ -212,7 +212,7 @@ function formatDateTime(d) {
 }
 
 function formatCurrency(n) {
-  return '$' + (parseFloat(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  return 'Rp' + (parseFloat(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
 function buildPagination(containerId, infoId, total, currentPage, pageSize, onPageChange) {
